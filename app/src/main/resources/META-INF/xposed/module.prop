@@ -1,0 +1,8 @@
+name=HyperInstallerHook
+version=1.3.0
+versionCode=4
+author=suzuki
+description=MIUI package installer and system security tweaks with an MIUIX interface: bypass installer risk blocks and ADB cloud verification, remove short security delays while preserving credential lockouts and 12-hour lost-device protection, and require manual ADB install decisions
+minApiVersion=102
+targetApiVersion=102
+staticScope=false

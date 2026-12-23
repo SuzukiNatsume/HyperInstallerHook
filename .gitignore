@@ -1,0 +1,19 @@
+# Gradle & Build
+.gradle/
+.kotlin/
+build/
+app/build/
+local.properties
+*.apk
+*.aab
+*.ap_
+
+# IDE & OS
+.idea/
+*.iml
+.DS_Store
+
+# Signing
+*.jks
+*.keystore
+keystore.properties
