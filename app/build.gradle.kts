@@ -3,6 +3,10 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
+val releaseKeystore = File(System.getProperty("user.home"), ".android/hyperinstallerhook-release/release.p12")
+val releasePassword = File(System.getProperty("user.home"), ".android/hyperinstallerhook-release/password")
+val hasReleaseKeystore = releaseKeystore.isFile && releasePassword.isFile
+
 android {
     namespace = "com.suzuki.hyperinstallerhook"
     compileSdk {
@@ -12,16 +16,31 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.suzuki.hyperinstallerhook"
+        applicationId = "me.suzuki.hook"
         minSdk = 33
         targetSdk = 36
         versionCode = 4
         versionName = "1.3.0"
     }
 
+    signingConfigs {
+        if (hasReleaseKeystore) {
+            create("release") {
+                storeFile = releaseKeystore
+                val password = releasePassword.readText().trim()
+                storePassword = password
+                keyAlias = "hyperinstallerhook"
+                keyPassword = password
+            }
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
+            if (hasReleaseKeystore) {
+                signingConfig = signingConfigs.getByName("release")
+            }
         }
     }
 
